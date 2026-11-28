@@ -13,7 +13,7 @@ const done=(d,t)=>!!state.records[key(d)]?.[t.id];
 const stats=(d,cat)=>{let a=active(d).filter(t=>!cat||t.cat===cat),b=a.filter(t=>done(d,t));return {total:a.length,done:b.length,mins:b.reduce((s,t)=>s+t.mins,0),pct:a.length?Math.round(b.length/a.length*100):0}};
 const bar=p=>'<div class="bar"><div class="fill" style="width:'+p+'%"></div></div>';
 const days=()=>Array.from({length:7},(_,i)=>{let d=new Date(day);d.setDate(d.getDate()-6+i);return d});
-const themes=[["emerald","Изумрудный","#174d40","#23765e","#45ad8b","#f4f7f5"],["blue","Синий","#183b72","#285fae","#5998ed","#f0f5ff"],["graphite","Графитовый","#18181b","#52525b","#85858f","#eeeeef"],["sand","Бежевый","#69513c","#806347","#c3a17b","#faf4e9"],["purple","Фиолетовый","#4c287a","#7542b5","#a77ae0","#f5efff"],["wine","Бордовый","#641e35","#a33c58","#d16b88","#fff0f3"]];
+const themes=[["emerald","Изумрудный","#123e32","#23765e","#c5ad75","#f4f7f5"],["blue","Синий","#183b72","#285fae","#5998ed","#f0f5ff"],["graphite","Графитовый","#18181b","#52525b","#85858f","#eeeeef"],["sand","Бежевый","#69513c","#806347","#c3a17b","#faf4e9"],["purple","Фиолетовый","#4c287a","#7542b5","#a77ae0","#f5efff"],["wine","Бордовый","#641e35","#a33c58","#d16b88","#fff0f3"]];
 const modes=[['auto','Как на устройстве'],['light','Светлая'],['dark','Тёмная']];
 function applyTheme(){const p=themes.find(t=>t[0]===state.appearance?.color)||themes[0];const mode=modes.some(m=>m[0]===state.appearance?.mode)?state.appearance.mode:'auto';const el=document.documentElement;el.dataset.mode=mode;for(const [i,k] of [[2,'hero'],[3,'accent'],[4,'fill'],[5,'bg']])el.style.setProperty('--'+k,p[i]);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',p[2]);}
 function render(){
